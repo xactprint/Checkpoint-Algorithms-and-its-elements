@@ -1,0 +1,39 @@
+START
+
+DECLARE character : CHAR
+DECLARE length, words, vowels : INTEGER
+DECLARE inWord : BOOLEAN
+
+SET length = 0
+SET words = 0
+SET vowels = 0
+SET inWord = FALSE
+
+READ character
+
+WHILE character != '.'
+
+    length = length + 1
+
+    IF character is a vowel THEN
+        vowels = vowels + 1
+    ENDIF
+
+    IF character != ' ' AND inWord == FALSE THEN
+        words = words + 1
+        inWord = TRUE
+    ENDIF
+
+    IF character == ' ' THEN
+        inWord = FALSE
+    ENDIF
+
+    READ next character
+
+ENDWHILE
+
+PRINT "Length of sentence:", length
+PRINT "Number of words:", words
+PRINT "Number of vowels:", vowels
+
+END
